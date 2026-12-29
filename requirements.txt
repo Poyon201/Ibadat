@@ -1,0 +1,10 @@
+# Ibadat (ইবাদত) uses Linux Mint system packages (installed automatically by setup.sh):
+# - python3-gi
+# - gir1.2-gtk-3.0
+# - gir1.2-xapp-1.0
+# - gir1.2-webkit2-4.1
+# - gir1.2-gstreamer-1.0
+# - gstreamer1.0-plugins-base / good / ugly
+# - gir1.2-notify-0.7
+# - python3-pil
+# - fonts-noto-core (Noto Sans Bengali, Noto Serif Bengali, Noto Naskh Arabic)

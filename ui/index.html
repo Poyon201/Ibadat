@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ইবাদত — Ibadat</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ============ Sidebar ============ -->
+    <aside class="sidebar">
+      <div class="brand">
+        <img class="brand-icon" src="../assets/icons/ibadat-128.png" alt="ইবাদত" />
+        <div class="brand-text">
+          <h1>ইবাদত</h1>
+          <span>Ibadat</span>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-btn active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>
+          <span>ড্যাশবোর্ড</span>
+        </button>
+        <button class="nav-btn" data-view="prayers">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          <span>নামাজের সময়সূচি</span>
+        </button>
+        <button class="nav-btn" data-view="quran">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 2z"/></svg>
+          <span>আল-কুরআন</span>
+        </button>
+        <button class="nav-btn" data-view="duas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.4L20 10.5l-4.4 3.7L17 20l-5-3-5 3 1.4-5.8L4 10.5l5.8-2.1z"/></svg>
+          <span>দোয়া ও হাদীস</span>
+        </button>
+        <button class="nav-btn" data-view="tasbih">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="4" r="1.4" fill="currentColor"/><circle cx="19" cy="8.5" r="1.2" fill="currentColor"/><circle cx="19" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="20" r="1.2" fill="currentColor"/><circle cx="5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="5" cy="8.5" r="1.2" fill="currentColor"/></svg>
+          <span>ডিজিটাল তাসবীহ</span>
+        </button>
+        <button class="nav-btn" data-view="tracker">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 9h18M8.5 14.5l2.2 2.2 4.8-4.7"/></svg>
+          <span>নামাজ ট্র্যাকার</span>
+        </button>
+        <button class="nav-btn" data-view="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.78 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.73 0-1.25.4-1.51 1z"/></svg>
+          <span>সেটিংস</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="mini-prayer" id="sidebarMiniPrayer">
+          <div class="mini-prayer-top">
+            <span>পরবর্তী ওয়াক্ত</span>
+            <span id="sidebarDistrict">ফেনী</span>
+          </div>
+          <div class="mini-prayer-name" id="sidebarNextName">—</div>
+          <div class="mini-prayer-countdown" id="sidebarCountdown">০০:০০:০০</div>
+        </div>
+        <div class="sidebar-quick-row">
+          <button class="icon-chip-btn" id="sidebarTestAdhan">♪ আজান</button>
+          <button class="icon-chip-btn" id="sidebarStopAudio">■ থামান</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ============ Main Area ============ -->
+    <main class="main-area" id="mainArea">
+      <!-- 1. DASHBOARD -->
+      <section class="view active" id="view-dashboard">
+        <div class="page-header">
+          <div class="page-title">
+            <h2>আসসালামু আলাইকুম</h2>
+            <p id="dashDateLine">লোড হচ্ছে...</p>
+          </div>
+          <div class="header-pills">
+            <button class="pill clickable" id="dashDistrictPill">📍 <span id="dashDistrictName">ফেনী</span></button>
+            <div class="pill offline" id="dashSourcePill"><span class="pill-dot"></span><span id="dashSourceText">লোড হচ্ছে</span></div>
+          </div>
+        </div>
+
+        <div class="prohibited-banner" id="dashProhibitedBanner">
+          <span>⚠</span>
+          <span id="dashProhibitedText"></span>
+        </div>
+
+        <div class="hero-prayer">
+          <div>
+            <div class="hero-eyebrow">
+              <span>✦ পরবর্তী নামাজ</span>
+              <span>•</span>
+              <span id="heroCurrentBadge">চলমান: —</span>
+            </div>
+            <div class="hero-main-name">
+              <span class="bn" id="heroNextBn">—</span>
+              <span class="ar" id="heroNextAr"></span>
+            </div>
+            <div class="hero-meta-row">
+              <span>শুরুর সময়: <strong id="heroNextTime">—</strong></span>
+              <span>জেলা: <strong id="heroDistrict">—</strong></span>
+              <span id="heroHijri">—</span>
+            </div>
+          </div>
+          <div class="hero-countdown-box">
+            <div class="hero-countdown-label">বাকি সময়</div>
+            <div class="hero-countdown" id="heroCountdown">০০:০০:০০</div>
+          </div>
+          <div class="hero-progress-wrap">
+            <div class="hero-progress-track">
+              <div class="hero-progress-fill" id="heroProgressFill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-strip">
+          <div class="stat-tile">
+            <div class="label">সেহরির শেষ সময়</div>
+            <div class="value" id="tileSehri">—</div>
+            <div class="sub" id="tileFastingLabel">সুবহে সাদিকের আগে</div>
+          </div>
+          <div class="stat-tile">
+            <div class="label">ইফতারের সময়</div>
+            <div class="value" id="tileIftar">—</div>
+            <div class="sub" id="tileFastingCountdown">—</div>
+          </div>
+          <div class="stat-tile">
+            <div class="label">সূর্যোদয় ও ইশরাক</div>
+            <div class="value" id="tileSunrise">—</div>
+            <div class="sub">ইশরাক: <span id="tileIshraq">—</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="label">তাহাজ্জুদ (উত্তম সময়)</div>
+            <div class="value" id="tileTahajjud">—</div>
+            <div class="sub">মধ্যরাত: <span id="tileMidnight">—</span></div>
+          </div>
+        </div>
+
+        <div class="dash-grid">
+          <div class="card">
+            <div class="card-title-row">
+              <div class="card-title">আজকের ৫ ওয়াক্ত নামাজ</div>
+              <button class="btn btn-sm" data-goto="prayers">বিস্তারিত সময়সূচি</button>
+            </div>
+            <div class="prayer-row-list" id="dashPrayerList"></div>
+          </div>
+
+          <div class="dash-side">
+            <div class="card">
+              <div class="card-title-row">
+                <div class="card-title">আজকের সহীহ হাদীস</div>
+                <button class="btn btn-sm" data-goto="duas">আরও হাদীস</button>
+              </div>
+              <div class="hadith-daily-text" id="dashDailyHadithText"></div>
+              <div class="card-sub" id="dashDailyHadithRef"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-title-row">
+                <div class="card-title">কিবলা দিকনির্দেশনা</div>
+                <span class="card-sub" id="dashQiblaDist">—</span>
+              </div>
+              <div class="qibla-mini">
+                <svg class="compass-svg" viewBox="0 0 120 120">
+                  <circle cx="60" cy="60" r="54" fill="#0b0d12" stroke="rgba(212,175,55,0.38)" stroke-width="1.5"/>
+                  <circle cx="60" cy="60" r="44" fill="none" stroke="rgba(212,175,55,0.14)" stroke-width="1" stroke-dasharray="3 4"/>
+                  <text x="60" y="18" text-anchor="middle" fill="#a39e92" font-size="10">উ</text>
+                  <text x="103" y="64" text-anchor="middle" fill="#6c685f" font-size="9">পূ</text>
+                  <text x="60" y="109" text-anchor="middle" fill="#6c685f" font-size="9">দ</text>
+                  <text x="17" y="64" text-anchor="middle" fill="#6c685f" font-size="9">প</text>
+                  <g id="dashQiblaNeedle" transform="rotate(278 60 60)">
+                    <polygon points="60,18 65,60 60,55 55,60" fill="#edd078"/>
+                    <polygon points="60,96 64,60 60,65 56,60" fill="rgba(255,255,255,0.18)"/>
+                  </g>
+                  <circle cx="60" cy="60" r="4.5" fill="#d4af37"/>
+                </svg>
+                <div>
+                  <div style="font-size:22px;font-weight:700;color:var(--gold-bright);" id="dashQiblaDeg">—</div>
+                  <div style="font-size:13.5px;color:var(--text-primary);margin-top:2px;" id="dashQiblaDir">—</div>
+                  <div class="card-sub" style="margin-top:4px;">কাবা শরীফের দিক (উত্তর থেকে ঘড়ির কাঁটার দিকে)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. PRAYER TIMES -->
+      <section class="view" id="view-prayers">
+        <div class="page-header">
+          <div class="page-title">
+            <h2>নামাজের সময়সূচি</h2>
+            <p id="prayersSubtitle">হানাফি মাযহাব • করাচি পদ্ধতি (বাংলাদেশ)</p>
+          </div>
+          <div class="header-pills">
+            <button class="btn btn-sm" id="prayerPrevDay">‹ আগের দিন</button>
+            <button class="btn btn-sm btn-gold" id="prayerTodayBtn">আজ</button>
+            <button class="btn btn-sm" id="prayerNextDay">পরের দিন ›</button>
+            <button class="btn btn-sm" id="prayerRefreshBtn">↻ আপডেট</button>
+          </div>
+        </div>
+
+        <div class="stat-strip">
+          <div class="stat-tile">
+            <div class="label">সেহরির শেষ সময়</div>
+            <div class="value" id="pTileSehri">—</div>
+            <div class="sub">ফজরের ১ মিনিট আগে</div>
+          </div>
+          <div class="stat-tile">
+            <div class="label">ইফতারের সময়</div>
+            <div class="value" id="pTileIftar">—</div>
+            <div class="sub">মাগরিবের শুরু</div>
+          </div>
+          <div class="stat-tile">
+            <div class="label">ইশরাকের শুরু</div>
+            <div class="value" id="pTileIshraq">—</div>
+            <div class="sub">সূর্যোদয়ের ২০ মিনিট পর</div>
+          </div>
+          <div class="stat-tile">
+            <div class="label">তাহাজ্জুদ (শেষ তৃতীয়াংশ)</div>
+            <div class="value" id="pTileTahajjud">—</div>
+            <div class="sub">মধ্যরাত: <span id="pTileMidnight">—</span></div>
+          </div>
+        </div>
+
+        <div class="dash-grid">
+          <div class="card">
+            <div class="card-title-row">
+              <div class="card-title" id="prayerTableDateTitle">আজকের ফরজ ওয়াক্তসমূহ</div>
+              <span class="card-sub" id="prayerHijriBadge">—</span>
+            </div>
+            <div id="fullPrayerList"></div>
+          </div>
+
+          <div class="card" style="text-align:center;">
+            <div class="card-title-row" style="justify-content:center;">
+              <div class="card-title">কিবলা কম্পাস</div>
+            </div>
+            <svg class="compass-large" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="55" fill="#090b0f" stroke="rgba(212,175,55,0.45)" stroke-width="1.5"/>
+              <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(212,175,55,0.16)" stroke-width="0.9" stroke-dasharray="2 4"/>
+              <circle cx="60" cy="60" r="34" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="0.8"/>
+              <text x="60" y="16" text-anchor="middle" fill="#edd078" font-size="9" font-weight="600">উত্তর</text>
+              <text x="104" y="63" text-anchor="middle" fill="#8b867b" font-size="8">পূর্ব</text>
+              <text x="60" y="110" text-anchor="middle" fill="#8b867b" font-size="8">দক্ষিণ</text>
+              <text x="16" y="63" text-anchor="middle" fill="#8b867b" font-size="8">পশ্চিম</text>
+              <g id="fullQiblaNeedle" transform="rotate(278 60 60)">
+                <polygon points="60,16 65.5,60 60,54 54.5,60" fill="#edd078"/>
+                <polygon points="60,96 64,60 60,65 56,60" fill="rgba(255,255,255,0.15)"/>
+                <circle cx="60" cy="24" r="3" fill="#0a0c10"/>
+              </g>
+              <circle cx="60" cy="60" r="5" fill="#d4af37"/>
+            </svg>
+            <div style="font-size:26px;font-weight:700;color:var(--gold-bright);" id="fullQiblaDeg">—</div>
+            <div style="font-size:14px;color:var(--text-primary);margin-top:3px;" id="fullQiblaDir">—</div>
+            <div class="card-sub" style="margin-top:6px;">মক্কা মুকাররমাহ থেকে দূরত্ব: <strong id="fullQiblaDist" style="color:var(--gold);">—</strong> কি.মি.</div>
+            <div style="margin-top:14px;display:flex;gap:8px;justify-content:center;">
+              <button class="btn btn-gold btn-sm" id="prayerTestAdhanBtn">♪ আজান শুনুন</button>
+              <button class="btn btn-sm" id="prayerStopAdhanBtn">■ থামান</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="prohibited-grid" id="prohibitedGrid"></div>
+      </section>
+
+      <!-- 3. AL-QURAN -->
+      <section class="view" id="view-quran">
+        <div class="page-header">
+          <div class="page-title">
+            <h2>আল-কুরআনুল কারীম</h2>
+            <p>সকল ১১৪টি সূরা • আরবি তেলাওয়াত, বাংলা অনুবাদ ও অডিও</p>
+          </div>
+          <div class="header-pills">
+            <button class="btn btn-sm btn-gold" id="quranLastReadBtn">সর্বশেষ পঠিত</button>
+          </div>
+        </div>
+
+        <!-- Surah List Subview -->
+        <div id="quranListPane">
+          <div class="toolbar">
+            <input type="text" class="input search-input" id="quranSearch" placeholder="সূরার নাম বা নম্বর খুঁজুন (যেমন: ইয়াসীন, ৩৬, রহমান)..." />
+            <div class="chips" id="quranFilterChips">
+              <button class="chip active" data-qfilter="all">সব (১১৪)</button>
+              <button class="chip" data-qfilter="মক্কী">মক্কী</button>
+              <button class="chip" data-qfilter="মাদানী">মাদানী</button>
+              <button class="chip" data-qfilter="fav">প্রিয়</button>
+            </div>
+          </div>
+          <div class="surah-grid" id="surahGrid"></div>
+        </div>
+
+        <!-- Surah Reader Subview -->
+        <div id="quranReaderPane" style="display:none;">
+          <div class="quran-reader-header">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <button class="btn btn-sm" id="quranBackBtn">‹ সূরা তালিকা</button>
+              <div>
+                <div style="display:flex;align-items:baseline;gap:10px;">
+                  <strong style="font-size:20px;color:var(--gold-bright);" id="readerTitleBn">—</strong>
+                  <span style="font-family:var(--font-ar);font-size:22px;color:var(--gold);" id="readerTitleAr"></span>
+                </div>
+                <div class="card-sub" id="readerMetaLine">—</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <select class="select" id="readerTransSelect" style="padding:6px 10px;font-size:12.5px;"></select>
+              <select class="select" id="readerReciterSelect" style="padding:6px 10px;font-size:12.5px;"></select>
+              <button class="btn btn-sm" id="readerFontMinus">A−</button>
+              <button class="btn btn-sm" id="readerFontPlus">A+</button>
+              <button class="btn btn-gold btn-sm" id="readerPlaySurahBtn">▶ পূর্ণ সূরা শুনুন</button>
+            </div>
+          </div>
+          <div id="readerBody"></div>
+          <div style="display:flex;justify-content:space-between;margin-top:18px;">
+            <button class="btn" id="readerPrevSurah">‹ পূর্ববর্তী সূরা</button>
+            <button class="btn" id="readerNextSurah">পরবর্তী সূরা ›</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. DUAS & HADITH -->
+      <section class="view" id="view-duas">
+        <div class="page-header">
+          <div class="page-title">
+            <h2>মাসনূন দোয়া ও সহীহ হাদীস</h2>
+            <p>দৈনন্দিন প্রামাণ্য দোয়া ও নির্বাচিত বাংলা সহীহ হাদীস সংগ্রহ</p>
+          </div>
+          <div class="chips" id="contentModeChips">
+            <button class="chip active" data-cmode="dua">মাসনূন দোয়া</button>
+            <button class="chip" data-cmode="hadith">সহীহ হাদীস</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <input type="text" class="input search-input" id="contentSearch" placeholder="দোয়া বা হাদীস খুঁজুন..." />
+          <div class="chips" id="contentCatChips"></div>
+        </div>
+
+        <div class="content-grid" id="contentGrid"></div>
+      </section>
+
+      <!-- 5. DIGITAL TASBIH -->
+      <section class="view" id="view-tasbih">
+        <div class="page-header">
+          <div class="page-title">
+            <h2>ডিজিটাল তাসবীহ</h2>
+            <p>ক্লিক করুন অথবা কীবোর্ডের Space বাটন চাপুন</p>
+          </div>
+          <div class="header-pills">
+            <div class="pill">সর্বমোট জিকির: <strong id="tasbihGrandTotal" style="color:var(--gold-bright);">০</strong></div>
+          </div>
+        </div>
+
+        <div class="tasbih-layout">
+          <div class="card tasbih-stage">
+            <div class="tasbih-dhikr-ar" id="tasbihAr">سُبْحَانَ اللَّهِ</div>
+            <div class="tasbih-dhikr-bn" id="tasbihBn">সুবহানাল্লাহ</div>
+
+            <button class="tasbih-dial-btn" id="tasbihDial">
+              <svg class="tasbih-ring" viewBox="0 0 248 248">
+                <circle cx="124" cy="124" r="114" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="7"/>
+                <circle id="tasbihProgressArc" cx="124" cy="124" r="114" fill="none" stroke="#edd078" stroke-width="7" stroke-linecap="round" stroke-dasharray="716.28" stroke-dashoffset="716.28"/>
+              </svg>
+              <div class="tasbih-count-num" id="tasbihCount">০</div>
+              <div class="tasbih-target-label" id="tasbihTargetLabel">লক্ষ্য: ৩৩</div>
+              <div class="tasbih-tap-hint">গণনা করতে ক্লিক করুন</div>
+            </button>
+
+            <div class="chips" style="margin-bottom:16px;justify-content:center;" id="tasbihTargetChips">
+              <button class="chip" data-target="33">৩৩</button>
+              <button class="chip" data-target="34">৩৪</button>
+              <button class="chip" data-target="99">৯৯</button>
+              <button class="chip" data-target="100">১০০</button>
+              <button class="chip" data-target="0">অসীম</button>
+            </div>
+
+            <div style="display:flex;gap:9px;flex-wrap:wrap;justify-content:center;">
+              <button class="btn btn-sm" id="tasbihResetBtn">↺ শূন্য করুন</button>
+              <button class="btn btn-sm" id="tasbihSoundBtn">🔊 শব্দ: চালু</button>
+              <span class="pill">মোট: <strong id="tasbihItemTotal" style="color:var(--gold-bright);">০</strong></span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title-row">
+              <div class="card-title">জিকির তালিকা</div>
+              <button class="btn btn-sm btn-gold" id="toggleCustomDhikrBtn">+ নতুন জিকির</button>
+            </div>
+            <div id="customDhikrForm" style="display:none;margin-bottom:14px;padding:12px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid var(--gold-border);">
+              <input class="input" id="customDhikrBn" placeholder="বাংলা নাম (যেমন: ইয়া হাইয়্যু ইয়া কাইয়্যূম)" style="width:100%;margin-bottom:8px;" />
+              <input class="input" id="customDhikrAr" placeholder="আরবি লেখা (ঐচ্ছিক)" style="width:100%;margin-bottom:8px;text-align:right;font-family:var(--font-ar);" />
+              <div style="display:flex;gap:8px;">
+                <input class="input" id="customDhikrTarget" type="number" min="0" value="33" placeholder="লক্ষ্য" style="width:90px;" />
+                <button class="btn btn-gold btn-sm" id="saveCustomDhikrBtn" style="flex:1;">যোগ করুন</button>
+              </div>
+            </div>
+            <div class="tasbih-list" id="tasbihList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. PRAYER TRACKER -->
+      <section class="view" id="view-tracker">
+        <div class="page-header">
+          <div class="page-title">
+            <h2>দৈনিক নামাজ ট্র্যাকার</h2>
+            <p>নিয়মিত ৫ ওয়াক্ত নামাজ আদায়ের হিসাব ও ধারাবাহিকতা</p>
+          </div>
+          <div class="header-pills">
+            <button class="btn btn-sm" id="trackerPrevDay">‹ আগের দিন</button>
+            <span class="pill" id="trackerDatePill">আজ</span>
+            <button class="btn btn-sm" id="trackerNextDay">পরের দিন ›</button>
+          </div>
+        </div>
+
+        <div class="stat-strip">
+          <div class="stat-tile">
+            <div class="label">টানা ৫ ওয়াক্ত (Streak)</div>
+            <div class="value" id="trStreak">০ দিন</div>
+            <div class="sub">নিয়মিত ধারাবাহিকতা</div>
+          </div>
+          <div class="stat-tile">
+            <div class="label">গত ৭ দিন</div>
+            <div class="value" id="trWeek">০%</div>
+            <div class="sub" id="trWeekCount">০ / ৩৫ ওয়াক্ত</div>
+          </div>
+          <div class="stat-tile">
+            <div class="label">জামাতে আদায় (৩০ দিন)</div>
+            <div class="value" id="trJamaah">০</div>
+            <div class="sub">২৭ গুণ সওয়াব</div>
+          </div>
+          <div class="stat-tile">
+            <div class="label">কাযা (৩০ দিন)</div>
+            <div class="value" id="trQaza">০</div>
+            <div class="sub">দ্রুত আদায় করে নিন</div>
+          </div>
+        </div>
+
+        <div class="tracker-grid">
+          <div class="card">
+            <div class="card-title-row">
+              <div class="card-title" id="trackerDayTitle">আজকের নামাজের অবস্থা</div>
+            </div>
+            <div id="trackerPrayerRows"></div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:18px;">
+            <div class="card">
+              <div class="card-title-row">
+                <div class="card-title">সাপ্তাহিক অগ্রগতি</div>
+                <span class="card-sub">প্রতিদিন সর্বোচ্চ ৫ ওয়াক্ত</span>
+              </div>
+              <div class="week-bars" id="trackerWeekBars"></div>
+            </div>
+            <div class="card">
+              <div class="card-title-row">
+                <div class="card-title">গত ৩০ দিনের চিত্র</div>
+                <span class="card-sub" id="trMonthTotal">—</span>
+              </div>
+              <div class="heatmap-grid" id="trackerHeatmap"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. SETTINGS -->
+      <section class="view" id="view-settings">
+        <div class="page-header">
+          <div class="page-title">
+            <h2>সেটিংস ও পছন্দসমূহ</h2>
+            <p>জেলা, আজান, Cinnamon ট্রে, অটো-স্টার্ট এবং কুরআন কনফিগারেশন</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <div class="card">
+            <div class="card-title-row"><div class="card-title">অবস্থান ও হিসাব পদ্ধতি</div></div>
+            <div class="setting-row">
+              <div class="setting-label">
+                <h5>জেলা নির্বাচন (৬৪ জেলা)</h5>
+                <p>ডিফল্ট: ফেনী (সকল ৮ বিভাগের জেলা রয়েছে)</p>
+              </div>
+              <select class="select" id="setDistrict" style="min-width:170px;"></select>
+            </div>
+            <div class="setting-row">
+              <div class="setting-label">
+                <h5>হিসাব পদ্ধতি</h5>
+                <p>বাংলাদেশের জন্য করাচি পদ্ধতি উত্তম</p>
+              </div>
+              <select class="select" id="setMethod">
+                <option value="1">করাচি (বাংলাদেশ স্ট্যান্ডার্ড)</option>
+                <option value="3">মুসলিম ওয়ার্ল্ড লীগ</option>
+                <option value="5">মিশরীয় সাধারণ কর্তৃপক্ষ</option>
+                <option value="4">উম্মুল কুরা (মক্কা)</option>
+              </select>
+            </div>
+            <div class="setting-row">
+              <div class="setting-label">
+                <h5>মাযহাব (আসরের সময়)</h5>
+                <p>হানাফি: ছায়া দ্বিগুণ</p>
+              </div>
+              <select class="select" id="setSchool">
+                <option value="1">হানাফি</option>
+                <option value="0">শাফি / হাম্বলী / মালিকী</option>
+              </select>
+            </div>
+            <div class="setting-row">
+              <div class="setting-label">
+                <h5>হিজরি তারিখ সমন্বয় (দিন)</h5>
+                <p>চাঁদ দেখা অনুযায়ী -১, ০ বা +১ দিন</p>
+              </div>
+              <input class="input" id="setHijriOffset" type="number" min="-2" max="2" style="width:76px;text-align:center;" />
+            </div>
+            <div style="margin-top:12px;">
+              <div class="card-sub" style="margin-bottom:6px;">ওয়াক্তের সময় সমন্বয় (± মিনিট)</div>
+              <div class="offsets-grid" id="setOffsetsGrid"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title-row"><div class="card-title">আজান ও নোটিফিকেশন</div></div>
+            <div class="setting-row">
+              <div class="setting-label">
+                <h5>ডেস্কটপ নোটিফিকেশন</h5>
+                <p>ওয়াক্ত শুরু হলে Cinnamon নোটিফিকেশন</p>
+              </div>
+              <label class="switch"><input type="checkbox" id="setNotifyEnabled" /><span class="slider"></span></label>
+            </div>
+            <div class="setting-row">
+              <div class="setting-label">
+                <h5>ওয়াক্তে আজান বাজান</h5>
+                <p>নির্ধারিত নামাজের সময় স্বয়ংক্রিয় আজান</p>
+              </div>
+              <label class="switch"><input type="checkbox" id="setAdhanEnabled" /><span class="slider"></span></label>
+            </div>
+            <div class="setting-row">
+              <div class="setting-label">
+                <h5>পূর্ব-সতর্কতা (মিনিট আগে)</h5>
+                <p>০ দিলে বন্ধ থাকবে</p>
+              </div>
+              <input class="input" id="setPreReminder" type="number" min="0" max="60" style="width:76px;text-align:center;" />
+            </div>
+            <div class="setting-row">
+              <div class="setting-label">
+                <h5>অডিও ভলিউম</h5>
+                <p id="setVolLabel">৮৫%</p>
+              </div>
+              <input type="range" id="setVolume" min="0" max="1" step="0.05" style="width:150px;" />
+            </div>
+            <div class="setting-row" style="flex-direction:column;align-items:stretch;gap:8px;">
+              <div class="setting-label">
+                <h5>আজান অডিও ফাইল</h5>
+                <p id="setAdhanStatusText">—</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-gold btn-sm" id="setDownloadAdhanBtn">↓ আজান ডাউনলোড</button>
+                <button class="btn btn-sm" id="setChooseAdhanBtn">কাস্টম MP3</button>
+                <button class="btn btn-sm" id="setTestAdhanBtn">♪ শুনুন</button>
+                <button class="btn btn-sm" id="setStopAdhanBtn">■ থামান</button>
+              </div>
+            </div>
+            <div style="margin-top:10px;">
+              <div class="card-sub" style="margin-bottom:6px;">প্রতি ওয়াক্তের আজান ও নোটিফিকেশন</div>
+              <div id="setPerPrayerAlerts" style="display:flex;flex-direction:column;gap:6px;"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title-row"><div class="card-title">সিস্টেম ট্রে ও অটো-স্টার্ট</div></div>
+            <div class="setting-row">
+              <div class="setting-label">
+                <h5>কম্পিউটার চালু হলেই স্বয়ংক্রিয়ভাবে চালু (Auto-Start)</h5>
+                <p>Linux Mint চালু হলে ট্রে-তে নিজেই চালু হবে</p>
+              </div>
+              <label class="switch"><input type="checkbox" id="setAutostart" /><span class="slider"></span></label>
+            </div>
+            <div class="setting-row">
+              <div class="setting-label">
+                <h5>Cinnamon প্যানেলে লাইভ কাউন্টডাউন</h5>
+                <p>যেমন: আসর ০২:১৪:০৮</p>
+              </div>
+              <label class="switch"><input type="checkbox" id="setTrayCountdown" /><span class="slider"></span></label>
+            </div>
+            <div class="setting-row">
+              <div class="setting-label">
+                <h5>বন্ধ বাটনে ক্লিক করলে ট্রে-তে লুকিয়ে রাখুন</h5>
+                <p>যাতে ব্যাকগ্রাউন্ডে আজান ও কাউন্টডাউন চালু থাকে</p>
+              </div>
+              <label class="switch"><input type="checkbox" id="setMinimizeToTray" /><span class="slider"></span></label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title-row"><div class="card-title">কুরআন ও অফলাইন তথ্য</div></div>
+            <div class="setting-row">
+              <div class="setting-label"><h5>বাংলা অনুবাদক</h5></div>
+              <select class="select" id="setQuranTrans"></select>
+            </div>
+            <div class="setting-row">
+              <div class="setting-label"><h5>ক্বারি (তেলাওয়াতকারী)</h5></div>
+              <select class="select" id="setQuranReciter"></select>
+            </div>
+            <div class="setting-row">
+              <div class="setting-label">
+                <h5>আরবি ফন্ট সাইজ</h5>
+                <p id="setArSizeLabel">৩০px</p>
+              </div>
+              <input type="range" id="setArSize" min="22" max="44" step="1" style="width:140px;" />
+            </div>
+            <div class="setting-row">
+              <div class="setting-label">
+                <h5>অফলাইন ক্যাশ</h5>
+                <p id="setCacheStats">—</p>
+              </div>
+              <button class="btn btn-danger btn-sm" id="setClearCacheBtn">ক্যাশ মুছুন</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============ Sticky Audio Player ============ -->
+  <div class="audio-bar" id="audioBar">
+    <button class="btn btn-gold btn-sm" id="audioPlayPauseBtn">❚❚</button>
+    <div class="audio-meta">
+      <div class="title" id="audioTitle">—</div>
+      <div class="sub" id="audioSubtitle">—</div>
+    </div>
+    <div class="audio-center">
+      <span class="audio-time" id="audioPos">০০:০০</span>
+      <input type="range" class="audio-seek" id="audioSeek" min="0" max="100" value="0" />
+      <span class="audio-time" id="audioDur">০০:০০</span>
+    </div>
+    <input type="range" id="audioVol" min="0" max="1" step="0.05" value="0.85" style="width:88px;" title="ভলিউম" />
+    <button class="btn btn-sm" id="audioStopBtn">■</button>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
