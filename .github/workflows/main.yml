@@ -1,0 +1,25 @@
+name: Build Windows EXE
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: |
+          cd windows_build
+          pip install -r requirements.txt pyinstaller
+      - name: Build EXE
+        run: |
+          cd windows_build
+          pyinstaller ibadat.spec
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ibadat-Windows-EXE
+          path: windows_build/dist/*.exe
